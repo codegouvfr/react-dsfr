@@ -49,6 +49,12 @@ export const Upload = memo(
         const inputId = nativeInputProps.id ?? `${id}-input`;
 
         const messageId = `${inputId}-desc-error`;
+
+        const ariaDescribedBy =
+            [state !== "default" ? messageId : undefined, nativeInputProps["aria-describedby"]]
+                .filter(Boolean)
+                .join(" ") || undefined;
+
         return (
             <div
                 id={id}
@@ -79,11 +85,7 @@ export const Upload = memo(
                     </label>
                 )}
                 <input
-                    aria-describedby={
-                        nativeInputProps["aria-describedby"] !== undefined
-                            ? `${messageId} ${nativeInputProps["aria-describedby"]}`
-                            : messageId
-                    }
+                    aria-describedby={ariaDescribedBy}
                     aria-disabled={disabled}
                     className={cx(fr.cx("fr-upload"))}
                     disabled={disabled}
