@@ -27,6 +27,9 @@ export const Upload = memo(forwardRef((props, ref) => {
     });
     const inputId = (_a = nativeInputProps.id) !== null && _a !== void 0 ? _a : `${id}-input`;
     const messageId = `${inputId}-desc-error`;
+    const ariaDescribedBy = [state !== "default" ? messageId : undefined, nativeInputProps["aria-describedby"]]
+        .filter(Boolean)
+        .join(" ") || undefined;
     return (React.createElement("div", { id: id, className: cx(fr.cx("fr-upload-group", disabled && "fr-input-group--disabled", (() => {
             switch (state) {
                 case "error":
@@ -41,9 +44,7 @@ export const Upload = memo(forwardRef((props, ref) => {
         Boolean(label || hint) && (React.createElement("label", { className: fr.cx("fr-label"), "aria-disabled": disabled, htmlFor: inputId },
             label,
             React.createElement("span", { className: fr.cx("fr-hint-text") }, hint))),
-        React.createElement("input", Object.assign({ "aria-describedby": nativeInputProps["aria-describedby"] !== undefined
-                ? `${messageId} ${nativeInputProps["aria-describedby"]}`
-                : messageId, "aria-disabled": disabled, className: cx(fr.cx("fr-upload")), disabled: disabled, id: inputId, multiple: multiple, name: inputId, type: "file" }, nativeInputProps)),
+        React.createElement("input", Object.assign({ "aria-describedby": ariaDescribedBy, "aria-disabled": disabled, className: cx(fr.cx("fr-upload")), disabled: disabled, id: inputId, multiple: multiple, name: inputId, type: "file" }, nativeInputProps)),
         state !== "default" && (React.createElement("p", { id: messageId, className: cx(fr.cx((() => {
                 switch (state) {
                     case "error":
