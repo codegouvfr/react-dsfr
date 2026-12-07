@@ -6,6 +6,7 @@ import { assert, type Equals } from "tsafe/assert";
 import "./assets/agentconnect.css";
 import { cx } from "./tools/cx";
 
+/** @deprecated AgentConnect has been renamed ProConnect. Use import { ProConnectButton } from "@codegouvfr/react-dsfr/ProConnectButton"; instead. */
 export type AgentConnectButtonProps =
     | AgentConnectButtonProps.WithUrl
     | AgentConnectButtonProps.WithOnClick;
@@ -26,7 +27,10 @@ export namespace AgentConnectButtonProps {
     };
 }
 
-/** @see <https://components.react-dsfr.codegouv.studio/?path=/docs/components-franceconnectbutton> */
+/**
+ * @deprecated AgentConnect has been renamed ProConnect. Use import { ProConnectButton } from "@codegouvfr/react-dsfr/ProConnectButton"; instead.
+ * @see <https://components.react-dsfr.codegouv.studio/?path=/docs/components-proconnectbutton>
+ */
 export const AgentConnectButton = memo(
     forwardRef<HTMLDivElement, AgentConnectButtonProps>((props, ref) => {
         const { className, url: href, style, onClick, id: id_props, ...rest } = props;
@@ -68,9 +72,10 @@ export const AgentConnectButton = memo(
 
 AgentConnectButton.displayName = symToStr({ AgentConnectButton });
 
+/** @deprecated AgentConnect has been renamed ProConnect. Use import { ProConnectButton } from "@codegouvfr/react-dsfr/ProConnectButton"; instead. */
 export default AgentConnectButton;
 
-const { useTranslation, addAgentConnectButtonTranslations } = createComponentI18nApi({
+const { useTranslation, addAgentConnectButtonTranslations: addTranslations } = createComponentI18nApi({
     "componentName": symToStr({ AgentConnectButton }),
     "frMessages": {
         /* spell-checker: disable */
@@ -79,11 +84,12 @@ const { useTranslation, addAgentConnectButtonTranslations } = createComponentI18
     }
 });
 
-addAgentConnectButtonTranslations({
+addTranslations({
     "lang": "en",
     "messages": {
         "what is AgentConnect ?": "What's AgentConnect ?"
     }
 });
 
-export { addAgentConnectButtonTranslations };
+/** @deprecated AgentConnect has been renamed ProConnect. Use import { ProConnectButton } from "@codegouvfr/react-dsfr/ProConnectButton"; instead. */
+export const addAgentConnectButtonTranslations = addTranslations;
