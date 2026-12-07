@@ -40,6 +40,7 @@ export declare namespace TileProps {
     };
     type WithImage = {
         imageUrl?: string;
+        /** @default "" (decorative image, like the SVG artwork which is aria-hidden) */
         imageAlt?: string;
         /**
          * @deprecated imageWidth has no effect

@@ -71,6 +71,7 @@ export namespace TileProps {
 
     export type WithImage = {
         imageUrl?: string;
+        /** @default "" (decorative image, like the SVG artwork which is aria-hidden) */
         imageAlt?: string;
         /**
          * @deprecated imageWidth has no effect
@@ -109,7 +110,7 @@ export const Tile = memo(
             detail,
             start,
             imageUrl,
-            imageAlt,
+            imageAlt = "",
             imageWidth,
             imageHeight,
             imageSvg = false,
