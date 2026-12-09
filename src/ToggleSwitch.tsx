@@ -72,6 +72,7 @@ export const ToggleSwitch = memo(
         const inputId = `${id}-input`;
 
         const hintId = `${id}-hint-text`;
+        const hasHelperText = Boolean(helperText) || helperText === 0;
 
         const [checked, setChecked] = useState(defaultChecked);
 
@@ -114,7 +115,7 @@ export const ToggleSwitch = memo(
                     type="checkbox"
                     disabled={disabled || undefined}
                     className={cx(fr.cx("fr-toggle__input"), classes.input)}
-                    aria-describedby={hintId}
+                    aria-describedby={hasHelperText ? hintId : undefined}
                     id={inputId}
                     title={inputTitle}
                     checked={props_checked ?? checked}
@@ -130,7 +131,7 @@ export const ToggleSwitch = memo(
                 >
                     {label}
                 </label>
-                {helperText && (
+                {hasHelperText && (
                     <p className={cx(fr.cx("fr-hint-text"), classes.hint)} id={hintId}>
                         {helperText}
                     </p>
