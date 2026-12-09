@@ -296,11 +296,12 @@ export function createConsentManagement<
         );
 
         const [isSubFinalityDivCollapsed, setIsSubFinalityDivCollapsed] = useState(true);
+        const hasDescription = description !== undefined;
 
         return (
             <div className={fr.cx("fr-consent-service")}>
                 <fieldset
-                    aria-labelledby={`${legendId} ${descriptionId}`}
+                    aria-labelledby={hasDescription ? `${legendId} ${descriptionId}` : legendId}
                     role="group"
                     className={fr.cx("fr-fieldset")}
                 >
@@ -357,8 +358,10 @@ export function createConsentManagement<
                             </label>
                         </div>
                     </div>
-                    {description !== undefined && (
-                        <p className={fr.cx("fr-consent-service__desc")}>{description}</p>
+                    {hasDescription && (
+                        <p id={descriptionId} className={fr.cx("fr-consent-service__desc")}>
+                            {description}
+                        </p>
                     )}
                     {subFinalities !== undefined &&
                         (assert(typeof finalityConsent !== "boolean"),
