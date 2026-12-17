@@ -300,7 +300,9 @@ export function createConsentManagement<
         return (
             <div className={fr.cx("fr-consent-service")}>
                 <fieldset
-                    aria-labelledby={`${legendId} ${descriptionId}`}
+                    aria-labelledby={
+                        description !== undefined ? `${legendId} ${descriptionId}` : legendId
+                    }
                     role="group"
                     className={fr.cx("fr-fieldset")}
                 >
@@ -358,7 +360,9 @@ export function createConsentManagement<
                         </div>
                     </div>
                     {description !== undefined && (
-                        <p className={fr.cx("fr-consent-service__desc")}>{description}</p>
+                        <p id={descriptionId} className={fr.cx("fr-consent-service__desc")}>
+                            {description}
+                        </p>
                     )}
                     {subFinalities !== undefined &&
                         (assert(typeof finalityConsent !== "boolean"),
