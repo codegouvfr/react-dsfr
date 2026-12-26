@@ -116,7 +116,7 @@ export const Fieldset = memo(
 
             const isRoot = i === undefined;
 
-            const inputId = getInputId(i ?? 0);
+            const inputId = nativeInputProps?.id ?? getInputId(i ?? 0);
 
             return (
                 <div
@@ -131,7 +131,7 @@ export const Fieldset = memo(
                     )}
                     key={i}
                 >
-                    <input type={type} id={inputId} name={radioName} {...nativeInputProps} />
+                    <input type={type} name={radioName} {...nativeInputProps} id={inputId} />
                     <label className={fr.cx("fr-label")} htmlFor={inputId}>
                         {label}
                         {hintText !== undefined && (
