@@ -174,11 +174,12 @@ function NonMemoizedNonForwardedSelect<T extends SelectProps.Option[]>(
                 className={cx(fr.cx("fr-select"), nativeSelectProps.className)}
                 id={selectId}
                 aria-describedby={
-                    state !== "default" && nativeSelectProps["aria-describedby"] !== undefined
-                        ? `${stateDescriptionId} ${nativeSelectProps["aria-describedby"]}`
-                        : state !== "default"
-                        ? stateDescriptionId
-                        : undefined
+                    [
+                        state !== "default" ? stateDescriptionId : undefined,
+                        nativeSelectProps["aria-describedby"]
+                    ]
+                        .filter(value => value !== undefined)
+                        .join(" ") || undefined
                 }
                 disabled={disabled}
             >
