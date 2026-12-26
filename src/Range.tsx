@@ -154,38 +154,37 @@ export const Range = memo(
                 >
                     <span className={cx(fr.cx("fr-range__output"), classes.output)}></span>
                     {(() => {
-                        const partialInputProps = {
+                        const getInputProps = (
+                            nativeProps: ComponentProps<"input">,
+                            inputId: string
+                        ) => ({
+                            ...nativeProps,
                             type: "range",
-                            id,
-                            name: id,
+                            id: inputId,
+                            name: nativeProps.name ?? inputId,
                             min,
                             max,
                             step,
                             disabled,
                             "aria-labelledby": labelId,
-                            "aria-describedby": messagesWrapperId,
+                            "aria-describedby": [messagesWrapperId, nativeProps["aria-describedby"]]
+                                .filter(value => value !== undefined)
+                                .join(" "),
                             "aria-invalid": state === "error"
-                        };
+                        });
 
                         if (double) {
-                            const inputProps1 = nativeInputProps?.[0] ?? {};
-                            const inputProps2 = nativeInputProps?.[1] ?? {};
-
                             return (
                                 <>
-                                    <input {...inputProps1} {...partialInputProps} />
+                                    <input {...getInputProps(nativeInputProps?.[0] ?? {}, id)} />
                                     <input
-                                        {...inputProps2}
-                                        {...partialInputProps}
-                                        id={`${id}-2`}
-                                        name={`${id}-2`}
+                                        {...getInputProps(nativeInputProps?.[1] ?? {}, `${id}-2`)}
                                     />
                                 </>
                             );
                         }
 
-                        const inputProps = nativeInputProps ?? {};
-                        return <input {...inputProps} {...partialInputProps} />;
+                        return <input {...getInputProps(nativeInputProps ?? {}, id)} />;
                     })()}
                     {!hideMinMax && (
                         <>
